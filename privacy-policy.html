@@ -54,8 +54,10 @@
     <p class="meta">
       앱명: CCPlay : 실시간 영상 번역<br>
       패키지명: com.ccplay.app<br>
+      적용 대상: Android(Google Play), iOS(App Store, 2-7 참고)<br>
       시행일: 2026년 7월 10일<br>
-      최종 개정: 2026년 10월 22일<br>
+      최종 개정: 2026년 12월 3일<br>
+      운영자: MY Labs<br>
       문의: <a href="mailto:mimi910919@gmail.com">mimi910919@gmail.com</a>
     </p>
 
@@ -78,16 +80,16 @@
         <tr>
           <td>이용 정보</td>
           <td>CC(실시간 자막) 사용 시간(초 단위), 일·월 사용량</td>
-          <td>무료 주 10분 한도 및 Plus/이용권 잔여 관리</td>
+          <td>무료 주간 한도 및 Plus/이용권 잔여 관리</td>
         </tr>
         <tr>
           <td>구독·이용권 정보</td>
-          <td>Google Play 구독·소모성 이용권 상태·구매 토큰</td>
-          <td>Plus(월 10시간 Soniox)·CC 이용권 제공</td>
+          <td>구독·소모성 이용권 상태, 구매 토큰(Android, Google Play) 또는 App Store 거래 정보(iOS)</td>
+          <td>Plus 구독과 CC 이용권 제공</td>
         </tr>
         <tr>
           <td>구매 기록</td>
-          <td>주문 번호, 결제 금액·통화, Play 국가·지역 코드, 상품 ID, 구매 당시 설치 유입 요약(2-6)</td>
+          <td>주문 번호, 결제 금액·통화, Play 국가·지역 코드(Android), 상품 ID, 구매 당시 설치 유입 요약(2-6)</td>
           <td>결제 확인, 광고 효과·매출 분석</td>
         </tr>
         <tr>
@@ -97,7 +99,7 @@
         </tr>
         <tr>
           <td>앱 무결성 토큰</td>
-          <td>Google Play Integrity API 토큰</td>
+          <td>Google Play Integrity API 토큰(Android)</td>
           <td>정품 앱·변조 여부 확인</td>
         </tr>
         <tr>
@@ -146,21 +148,30 @@
       <li>「자막 만들기」에서 고른 파일의 오디오와 만들어진 자막 글은 서버에 <strong>잠시만</strong> 보관한 뒤 지웁니다. 기간은 아래 2-2를 봐 주세요.</li>
     </ul>
 
-    <h2>2-1. 실시간 자막(CC) 처리 — 클라우드 STT(Soniox)</h2>
+    <h2>2-1. 실시간 자막(CC) 처리 — 번역 서버(Soniox)</h2>
     <ul>
-      <li>CC를 켜면 캡처된 <strong>오디오 스트림</strong>이 실시간 음성 인식·번역을 위해 <strong>Soniox</strong>(클라우드 STT)로 전송됩니다.</li>
+      <li>CC를 켜면 캡처된 <strong>오디오 스트림</strong>이 실시간 음성 인식·번역을 위해 제3자 제공자 <strong>Soniox</strong>(번역 서버)로 전송됩니다. 음성 인식은 Soniox가 실시간으로 처리하며, CCPlay 서버에는 소리를 저장하지 않습니다.</li>
       <li>연결은 당사 서버가 발급한 <strong>임시 API 키</strong>로 이루어지며, 마스터 키는 앱에 포함되지 않습니다.</li>
-      <li>CC 오디오는 앱에서 Soniox로 <strong>바로</strong> 전송되며, <strong>CCPlay 서버를 거치지 않습니다.</strong> 따라서 CCPlay 서버는 CC 오디오와 인식·번역 결과를 받지도 저장하지도 않습니다. 서버가 받는 것은 임시 키 발급과 이용 시간 계산에 필요한 익명 device_id·이용 시간뿐입니다.</li>
+      <li>CC 오디오는 앱에서 번역 서버(Soniox)로 <strong>바로</strong> 전송되며, <strong>CCPlay 서버를 거치지 않습니다.</strong> 따라서 CCPlay 서버는 CC 오디오와 인식·번역 결과를 받지도 저장하지도 않습니다. 서버가 받는 것은 임시 키 발급과 이용 시간 계산에 필요한 익명 device_id·이용 시간뿐입니다.</li>
       <li>임시 API 키는 발급 후 60초 안에 연결해야 쓸 수 있습니다. 인식·번역 결과는 화면에 자막으로 표시됩니다.</li>
       <li>베타 「본 자막 기록」을 켜면, 확정된 자막 글과 앱 안에서 연 페이지 주소가 <strong>이 기기에만</strong> 최대 7일 저장됩니다. 음성 파일은 저장하지 않습니다. 이 기록은 서버로 올리지 않습니다.</li>
       <li>앱 브라우저에서 영상을 재생한 페이지는 「최근 본 영상」으로 페이지 제목·주소·대표 이미지가 <strong>이 기기에만</strong> 최근 20개까지 저장됩니다. 이 기록은 서버로 올리지 않으며, 「기록 지우기」나 브라우저 방문 기록 삭제 때 함께 지워집니다.</li>
       <li>이용 시간·구독·이용권 잔여는 권한 API(Google Cloud)에 집계될 수 있습니다.</li>
     </ul>
 
-    <h2>2-2. 파일 자막(「자막 만들기」) 처리 — Soniox·Google Gemini</h2>
+
+    <h2 id="s2-1-mic">2-1-1. 대면 회의·강의 마이크 모드</h2>
     <ul>
-      <li>「자막 만들기」에서 파일을 고르면, 앱이 기기에서 그 파일의 <strong>오디오만</strong> 뽑아 당사 Google Cloud Storage 비공개 저장소(서울 리전)에 직접 올립니다. 영상 화면과 파일 이름은 올리지 않습니다. 음성 인식·번역을 위해 <strong>Soniox</strong>(클라우드 STT)가 이 오디오를 받아 처리합니다.</li>
-      <li>작업이 끝나면(완료·실패·취소) 저장소의 오디오를 <strong>바로 삭제</strong>하고, Soniox에도 그 작업(인식 결과 포함)의 삭제를 바로 요청합니다. 이때 지우지 못한 것과 작업이 시작되지 않은 업로드(7시간이 지난 것)는 6시간마다 자동으로 도는 정리 작업이 지웁니다. 저장소는 올라간 지 1일이 지난 파일을 자동으로 삭제합니다.</li>
+      <li>CC 시작 화면에서 이용자가 <strong>「대면 회의·강의」</strong>를 고를 때만 이 기기의 마이크로 주변 소리를 받습니다. 전화·인터넷 통화용이 아닙니다.</li>
+      <li><strong>인터넷에 연결된 상태</strong>에서 마이크 자막을 켜면 마이크 <strong>오디오 스트림</strong>이 실시간 음성 인식·번역을 위해 제3자 제공자 <strong>Soniox</strong>(번역 서버)로 전송됩니다. CC 오디오는 앱에서 번역 서버(Soniox)로 직접 가며 CCPlay 서버를 거치지 않습니다. CCPlay는 마이크 <strong>음성 원본을 저장하지 않습니다.</strong></li>
+      <li>인식·번역된 <strong>자막 글</strong>은 일반 실시간 CC와 같습니다. 베타 「본 자막 기록」을 켜면 확정된 자막 글과(마이크 모드에서는 연결된 페이지 주소가 없을 수 있음) 앱 안에서 연 페이지 주소가 <strong>이 기기에만</strong> 최대 7일·세션 30개까지 저장됩니다. 음성 파일은 저장하지 않습니다. 이 기록은 서버로 올리지 않습니다.</li>
+      <li>같은 공간에 있는 사람의 동의를 받은 뒤 사용해야 합니다. 동의·녹음 관련 법령 준수와 사용 책임은 이용자에게 있습니다.</li>
+    </ul>
+
+    <h2>2-2. 파일 자막(「자막 만들기」) 처리 — 번역 서버(Soniox)·Google Gemini</h2>
+    <ul>
+      <li>「자막 만들기」에서 파일을 고르면, 앱이 기기에서 그 파일의 <strong>오디오만</strong> 뽑아 당사 Google Cloud Storage 비공개 저장소(서울 리전)에 직접 올립니다. 영상 화면과 파일 이름은 올리지 않습니다. 음성 인식은 제3자 제공자 <strong>Soniox</strong>(번역 서버)가 실시간으로 처리하며, CCPlay 서버에는 소리를 저장하지 않습니다.</li>
+      <li>작업이 끝나면(완료·실패·취소) 저장소의 오디오를 <strong>바로 삭제</strong>하고, 번역 서버(Soniox)에도 그 작업(인식 결과 포함)의 삭제를 바로 요청합니다. 이때 지우지 못한 것과 작업이 시작되지 않은 업로드(7시간이 지난 것)는 6시간마다 자동으로 도는 정리 작업이 지웁니다. 저장소는 올라간 지 1일이 지난 파일을 자동으로 삭제합니다.</li>
       <li>만들어진 자막 글(번역 포함)은 앱이 저장하기 전에 꺼져도 같은 기기가 다시 받을 수 있도록 서버에 <strong>3시간</strong> 보관합니다. 다른 기기는 받을 수 없습니다. 3시간이 지나면 더는 받을 수 없고, 6시간마다 자동으로 도는 정리 작업 때 서버에서 삭제됩니다.</li>
       <li>「다른 언어로 자막 만들기」를 쓰면, 이미 만든 자막 글(오디오 아님)을 번역하려고 <strong>Google Gemini API</strong>로 보냅니다. 번역된 자막 글도 위와 같이 3시간 보관한 뒤 삭제됩니다.</li>
       <li>자막 파일은 이 기기의 앱 저장 공간과 「다운로드/CCPlay」 폴더에 저장됩니다. 앱을 지운 뒤에도 되살릴 수 있도록, 같은 폴더에 복원용 파일(원문·번역 자막 글)도 둡니다. 이 파일들은 직접 지울 수 있으며, 「다운로드/CCPlay」 폴더의 파일은 앱을 지워도 남습니다. 「이전 자막 불러오기」를 쓰면 사용자가 고른 그 폴더 안의 자막·복원용 파일만 읽고, 서버로 다시 보내지 않습니다.</li>
@@ -172,7 +183,7 @@
       <li>앱을 실행하면 Google <strong>Firebase Cloud Messaging(FCM)</strong>이 이 기기에 푸시 토큰을 발급하고, 앱은 그 토큰을 익명 device_id와 함께 당사 서버에 보냅니다. 서버는 기기당 토큰 1개만 저장하고, 토큰이 바뀌면 새 토큰으로 바꿉니다.</li>
       <li>이 토큰은 앱 문의에 답변이 달렸을 때 알림을 보내는 데 씁니다. 공지·업데이트 알림은 앱이 구독한 FCM 주제(전체, 앱 언어, 앱 버전)로 보내며, 이 구독 정보는 당사 서버가 아니라 FCM이 관리합니다.</li>
       <li>알림을 보낼 때와 6시간마다 도는 점검에서 FCM이 더 이상 쓸 수 없다고 알려 준 토큰은 서버에서 지웁니다. 아직 쓸 수 있는 토큰은 기간만으로 지우지 않으며, <a href="#data-deletion">데이터 삭제 요청</a> 때 삭제합니다.</li>
-      <li>알림은 Android 설정에서 끌 수 있습니다. 「자막 만들기」 완료 알림은 서버 푸시가 아니라 앱이 기기에서 띄웁니다.</li>
+      <li>알림은 기기 설정(Android·iOS)에서 끌 수 있습니다. 「자막 만들기」 완료 알림은 서버 푸시가 아니라 앱이 기기에서 띄웁니다.</li>
     </ul>
 
     <h2>2-4. 온보딩 진행 기록·설치 유입 정보</h2>
@@ -196,10 +207,25 @@
 
     <h2>2-6. 구매 기록(주문·결제 정보)</h2>
     <ul>
-      <li>Plus 구독이나 CC 이용권이 서버에 처음 적용될 때, Google Play 검증 결과로 받은 주문 번호, 결제 금액과 통화, Play 국가·지역 코드, 상품 ID를 구매 토큰과 함께 저장합니다. 같은 구매는 한 번만 기록합니다.</li>
+      <li>Plus 구독이나 CC 이용권이 서버에 처음 적용될 때, Google Play(Android) 검증 결과로 받은 주문 번호, 결제 금액과 통화, Play 국가·지역 코드, 상품 ID를 구매 토큰과 함께 저장합니다. 같은 구매는 한 번만 기록합니다.</li>
       <li>이때 그 기기의 설치 유입 요약(광고 유입인지 여부, <code>utm_source</code>·<code>utm_medium</code>, 광고 클릭 ID가 있었는지 여부)도 함께 저장합니다.</li>
-      <li>이 정보는 결제 확인과 광고 효과·매출 분석에만 씁니다. 카드 번호 같은 결제 수단 정보는 Google Play가 처리하며 당사 서버에는 저장하지 않습니다. 이 정보를 판매하지 않습니다.</li>
+      <li>이 정보는 결제 확인과 광고 효과·매출 분석에만 씁니다. 카드 번호 같은 결제 수단 정보는 Google Play 또는 Apple이 처리하며 당사 서버에는 저장하지 않습니다. 이 정보를 판매하지 않습니다.</li>
       <li><strong>서비스 이용 기간 동안</strong> 보관하며, <a href="#data-deletion">데이터 삭제 요청</a> 때 그 기기와 연결된 구매 기록도 삭제합니다.</li>
+    </ul>
+
+    <h2>2-7. iOS 앱(App Store)</h2>
+    <p>이 방침은 Apple App Store에서 배포하는 CCPlay iOS 앱(번들 ID <code>com.ccplay.app</code>)에도 적용됩니다. 아래에 따로 적지 않은 내용은 위의 Android 앱과 같습니다. iOS 앱에서는 다음과 같이 처리합니다.</p>
+    <ul>
+      <li><strong>기기 식별자:</strong> 익명 device_id는 앱이 만들어 기기 키체인(Keychain)에 보관하는 임의 식별자를 SHA-256으로 해시한 값입니다. Apple 계정이나 광고 식별자(IDFA)에서 만들지 않습니다.</li>
+      <li><strong>인앱 결제(Apple):</strong> Plus 구독과 CC 이용권은 Apple 인앱 결제로 구매합니다. 구매를 확인하고 시간을 반영하기 위해 App Store가 서명한 거래 정보를 서버로 보냅니다. 결제 카드 정보는 Apple이 처리하며 CCPlay 서버에 저장하지 않습니다. 구독 해지·환불은 Apple의 App Store 구독 관리에서 처리합니다.</li>
+      <li><strong>기기 확인(App Attest):</strong> iOS 앱은 Google Play Integrity API 대신 Apple App Attest를 사용해 서버 요청이 정품 앱에서 온 것인지 확인합니다. 이를 위해 App Attest 키 ID·증명·어서션 데이터를 익명 device_id와 함께 서버로 보냅니다.</li>
+      <li><strong>CCPlay 안 자막(화면 방송):</strong> CCPlay 앱 안의 브라우저와 내 영상 자막을 위해 화면 방송을 시작하면 iOS가 화면 영상과 소리를 CCPlay 방송 확장에 전달합니다. 확장은 영상 프레임을 바로 버리며 저장하거나 전송하지 않습니다. 소리(앱 안 브라우저나 내 영상에서 재생 중인 소리, 마이크를 켜 둔 경우 마이크 소리)만 2-1과 같이 실시간 음성 인식·번역을 위해 번역 서버(제3자 제공자 Soniox)로 직접 전송되며 CCPlay 서버를 거치지 않습니다. 소리나 영상 파일은 저장하지 않습니다.</li>
+      <li><strong>마이크(받아쓰기·마이크 자막):</strong> 마이크 접근을 허용하고 받아쓰기나 마이크 자막을 시작했을 때만 마이크를 사용합니다. 마이크 소리는 2-1-1과 같이 번역 서버(Soniox)로 직접 전송되며, CCPlay는 마이크 음성 원본을 저장하지 않습니다. 「화자 구분」 옵션을 켜면 번역 서버(Soniox)가 말한 사람을 구분해 표시(예: 화자 1, 화자 2)합니다. 이 표시는 자막 텍스트의 일부이며 자막과 같은 규칙을 따릅니다.</li>
+      <li><strong>푸시 알림(APNs·Firebase Cloud Messaging):</strong> 알림을 허용한 경우에만 Apple 푸시 알림 서비스(APNs)와 Firebase Cloud Messaging(FCM)에 등록합니다. FCM 푸시 토큰은 2-3의 목적으로 익명 device_id와 함께 서버에 저장되며(기기당 1개), 알림은 APNs를 통해 기기로 전달됩니다.</li>
+      <li><strong>광고(Google AdMob)와 앱 추적 투명성:</strong> 무료 사용자에게 AdMob 배너·보상형 광고를 표시할 수 있습니다(Plus 구독 중에는 요청하지 않음). 앱은 Apple 앱 추적 투명성(ATT) 안내로 추적 허용 여부를 묻습니다. AdMob SDK는 추적을 허용한 경우에만 광고 식별자(IDFA)를 사용할 수 있습니다. 허용하지 않으면 IDFA가 제공되지 않으며, 광고는 IDFA 없이 표시될 수 있습니다. iOS 설정 › 개인정보 보호 및 보안 › 추적에서 언제든 바꿀 수 있습니다.</li>
+      <li><strong>충돌·오류 보고(Sentry):</strong> iOS 앱은 충돌·앱 멈춤·오류 보고, 안정성 확인용 앱 세션 수, 일부 성능 데이터를 Sentry로 보냅니다. Sentry의 개인 정보 전송 옵션은 꺼져 있으며, 스크린샷·화면 구조·세션 녹화(리플레이)는 수집하지 않습니다. 보고를 보내기 전에 토큰, device_id, 주소의 쿼리 문자열, 자막·받아쓰기·음성 내용을 지웁니다.</li>
+      <li><strong>iOS에서 쓰지 않는 것:</strong> Google Play 결제, Google Play Integrity API, Google Play 설치 리퍼러(2-4), Google Analytics for Firebase(4-2), 쿠팡 배너는 Android 앱에서만 사용합니다.</li>
+      <li><strong>데이터 삭제:</strong> 아래 <a href="#data-deletion">데이터 삭제 요청</a> 절차는 iOS 앱에도 같이 적용됩니다. Apple App Store의 결제·구독 기록은 Apple이 보관합니다.</li>
     </ul>
 
     <h2>3. 정보의 보관 및 전송</h2>
@@ -215,12 +241,13 @@
     <h2>4. 처리 위탁</h2>
     <p>CCPlay는 서비스 제공을 위해 아래 업체에 처리를 맡깁니다. 이 업체들은 CCPlay를 위해 맡긴 일만 처리합니다.</p>
     <ul>
-      <li><strong>Soniox</strong>(음성 인식·번역): CC 사용 시 오디오 스트림, 「자막 만들기」 사용 시 고른 파일의 오디오. 「자막 만들기」 작업이 끝나면 Soniox에 그 작업(인식 결과 포함)의 삭제를 바로 요청합니다.</li>
+      <li><strong>Soniox</strong>(번역 서버, 음성 인식·번역): 실시간 자막(CC)과 「자막 만들기」의 음성 인식을 실시간으로 처리합니다. CC 사용 시 오디오 스트림, 「자막 만들기」 사용 시 고른 파일의 오디오를 받으며, 이 소리는 CCPlay 서버에 저장하지 않습니다. 「자막 만들기」 작업이 끝나면 번역 서버(Soniox)에 그 작업(인식 결과 포함)의 삭제를 바로 요청합니다.</li>
     </ul>
 
     <h2>4-1. 그 밖의 외부 서비스</h2>
     <ul>
-      <li><strong>Google Play</strong>: 앱 배포·구독·이용권 결제·무결성 검증</li>
+      <li><strong>Google Play</strong>(Android): 앱 배포·구독·이용권 결제·무결성 검증</li>
+      <li><strong>Apple App Store</strong>(iOS): 앱 배포, 구독·이용권 결제, App Attest 기기 확인</li>
       <li><strong>Google Cloud</strong>: 이용 권한 API 호스팅, 「자막 만들기」 오디오 임시 보관(Cloud Storage, 서울 리전)</li>
       <li><strong>Google Gemini API</strong>: 「다른 언어로 자막 만들기」 사용 시 자막 글 번역</li>
       <li><strong>Google Firebase Cloud Messaging(FCM)</strong>: 푸시 알림 전송(푸시 토큰 처리)</li>
@@ -245,12 +272,12 @@
     <ul>
       <li>앱 삭제 시 기기에 저장된 설정·즐겨찾기는 함께 삭제됩니다.</li>
       <li>서버에 저장된 이용 정보 삭제 요청: 아래 <a href="#data-deletion">데이터 삭제 요청</a> 또는 <a href="mailto:mimi910919@gmail.com">mimi910919@gmail.com</a></li>
-      <li>Plus 구독 해지·환불은 Google Play 정책 및 Play 스토어 구독 관리에서 처리합니다.</li>
+      <li>Plus 구독 해지·환불은 Google Play(Android) 또는 App Store(iOS) 구독 관리에서 처리합니다.</li>
     </ul>
 
     <h2 id="data-deletion">데이터 삭제 요청 (CCPlay / com.ccplay.app)</h2>
     <p>
-      <strong>개발자:</strong> CCPlay (CCPlay : 실시간 영상 번역)<br>
+      <strong>운영자:</strong> MY Labs (CCPlay : 실시간 영상 번역)<br>
       <strong>문의:</strong> <a href="mailto:mimi910919@gmail.com">mimi910919@gmail.com</a>
     </p>
     <p>이용자는 아래 절차로 서버에 저장된 데이터 삭제를 요청할 수 있습니다.</p>
@@ -275,10 +302,10 @@
     <h3>삭제되지 않거나 서버에 없는 데이터</h3>
     <ul>
       <li><strong>익명 이용 통계(2-5):</strong> 식별자 없이 합계 숫자로만 저장되어 특정 기기의 기록을 찾아 지울 수 없습니다.</li>
-      <li><strong>음성·영상·자막 원문(기본):</strong> 서버에 영구 저장하지 않으므로 삭제 대상이 아닙니다. CC 오디오와 인식 결과는 CCPlay 서버를 거치지 않고 Soniox로 바로 가므로 당사 서버에는 없습니다. 「자막 만들기」의 오디오와 자막 글은 2-2에 적은 대로 자동 삭제됩니다.</li>
+      <li><strong>음성·영상·자막 원문(기본):</strong> 서버에 영구 저장하지 않으므로 삭제 대상이 아닙니다. CC 오디오와 인식 결과는 CCPlay 서버를 거치지 않고 번역 서버(Soniox)로 바로 가므로 당사 서버에는 없습니다. 「자막 만들기」의 오디오와 자막 글은 2-2에 적은 대로 자동 삭제됩니다.</li>
       <li><strong>이름·이메일·전화번호:</strong> 앱은 수집하지 않습니다. 블로그 문의에서 제출한 이름·이메일은 삭제 요청 시 문의 기록과 함께 삭제합니다.</li>
       <li><strong>기기 내 설정·즐겨찾기:</strong> 앱 삭제(제거) 시 기기에서 삭제됩니다. 별도 서버 보관 없음.</li>
-      <li><strong>Google Play 결제·구독 기록:</strong> Google이 보관합니다. 해지·환불은 Play 스토어 구독 관리에서 처리합니다.</li>
+      <li><strong>결제·구독 기록:</strong> Google Play 또는 Apple App Store의 결제·구독 기록은 각 스토어가 보관합니다. 해지·환불은 Google Play(Android) 또는 App Store(iOS) 구독 관리에서 처리합니다.</li>
       <li><strong>Sentry 크래시 진단 기록:</strong> 보관 기간은 Sentry 정책에 따릅니다. 삭제 요청 시 가능 범위에서 협조합니다.</li>
       <li><strong>법령상 보관이 필요한 경우:</strong> 관련 법령에 따라 최소한만 별도 보관할 수 있습니다.</li>
     </ul>
@@ -297,6 +324,7 @@
 
     <h2>8. 문의</h2>
     <p>개인정보 관련 문의: <a href="mailto:mimi910919@gmail.com">mimi910919@gmail.com</a></p>
+    <p>개인정보 보호책임자: MY Labs (이메일 mimi910919@gmail.com)</p>
   </section>
 
   <hr>
@@ -306,8 +334,10 @@
     <p class="meta">
       App: CCPlay — Live Speech Subtitles &amp; Translation<br>
       Package: com.ccplay.app<br>
+      Platforms: Android (Google Play), iOS (App Store; see 2-7)<br>
       Effective: July 10, 2026<br>
-      Last updated: October 22, 2026<br>
+      Last updated: December 3, 2026<br>
+      Operator: MY Labs<br>
       Contact: <a href="mailto:mimi910919@gmail.com">mimi910919@gmail.com</a>
     </p>
 
@@ -329,16 +359,16 @@
         <tr>
           <td>Usage data</td>
           <td>CC (live caption) usage time in seconds; daily and monthly usage</td>
-          <td>Free 10 min/week; Plus and pass remaining time</td>
+          <td>Free weekly limit; Plus and pass remaining time</td>
         </tr>
         <tr>
           <td>Subscription and pass data</td>
-          <td>Google Play subscription and consumable pass status and purchase tokens</td>
-          <td>Plus (10 h Soniox/month) and CC time passes</td>
+          <td>Subscription and consumable pass status, and purchase tokens (Android, Google Play) or App Store transaction data (iOS)</td>
+          <td>Plus subscriptions and CC time passes</td>
         </tr>
         <tr>
           <td>Purchase records</td>
-          <td>Order ID, amount paid and currency, Play country/region code, product ID, and install-attribution snapshot at purchase time (2-6)</td>
+          <td>Order ID, amount paid and currency, Play country/region code (Android), product ID, and install-attribution snapshot at purchase time (2-6)</td>
           <td>Payment confirmation, ad effectiveness and revenue analysis</td>
         </tr>
         <tr>
@@ -348,7 +378,7 @@
         </tr>
         <tr>
           <td>Integrity token</td>
-          <td>Google Play Integrity API token</td>
+          <td>Google Play Integrity API token (Android)</td>
           <td>Verify genuine, unmodified app installs</td>
         </tr>
         <tr>
@@ -397,21 +427,30 @@
       <li>The audio of a file you pick in “Make subtitles” and the subtitle text made from it are kept on our servers <strong>only briefly</strong> and then deleted. See 2-2 below for how long.</li>
     </ul>
 
-    <h2>2-1. Live captions (CC) — cloud STT (Soniox)</h2>
+    <h2>2-1. Live captions (CC) — translation server (Soniox)</h2>
     <ul>
-      <li>When CC is on, the captured <strong>audio stream</strong> is sent to <strong>Soniox</strong> for real-time speech recognition and translation.</li>
+      <li>When CC is on, the captured <strong>audio stream</strong> is sent to the third-party provider <strong>Soniox</strong> (translation server) for real-time speech recognition and translation. Soniox processes speech recognition in real time, and CCPlay servers do not store the audio.</li>
       <li>The connection uses a <strong>temporary API key</strong> issued by our server; the master key is not embedded in the app.</li>
-      <li>CC audio goes from the app <strong>directly</strong> to Soniox and <strong>does not pass through CCPlay servers</strong>. CCPlay servers therefore neither receive nor store CC audio or its recognition/translation results. Our server only receives the anonymous device_id and usage time needed to issue the temporary key and count usage.</li>
+      <li>CC audio goes from the app <strong>directly</strong> to the translation server (Soniox) and <strong>does not pass through CCPlay servers</strong>. CCPlay servers therefore neither receive nor store CC audio or its recognition/translation results. Our server only receives the anonymous device_id and usage time needed to issue the temporary key and count usage.</li>
       <li>The temporary API key must be used to connect within 60 seconds of issue. Recognition/translation results are shown as captions.</li>
       <li>If the beta “Save captions” option is on, finished caption text and the in-app page address stay <strong>on this device only</strong> for up to 7 days. No audio file is saved. This history is not uploaded to our servers.</li>
       <li>Pages where you played a video in the in-app browser are kept as “Recently watched” (page title, address, and preview image) <strong>on this device only</strong>, up to the latest 20. This history is not uploaded to our servers and is deleted with “Clear” or when you clear browsing data.</li>
       <li>Usage time, subscription, and pass balances may be aggregated by our entitlement API (Google Cloud).</li>
     </ul>
 
-    <h2>2-2. File subtitles (“Make subtitles”) — Soniox and Google Gemini</h2>
+
+    <h2 id="s2-1-mic">2-1-1. In-person meeting or lecture (mic mode)</h2>
     <ul>
-      <li>When you pick a file in “Make subtitles”, the app extracts <strong>only the audio</strong> on your device and uploads it directly to our private Google Cloud Storage bucket (Seoul region). The video picture and the file name are not uploaded. <strong>Soniox</strong> (cloud STT) receives this audio for speech recognition and translation.</li>
-      <li>When the job ends (completed, failed, or cancelled), the audio is <strong>deleted from storage right away</strong>, and we immediately ask Soniox to delete that job (including its recognition result). Anything that could not be deleted then, and uploads for which no job was started (after 7 hours), are deleted by a cleanup job that runs automatically every 6 hours. The storage bucket also automatically deletes files 1 day after upload.</li>
+      <li>The microphone captures room audio <strong>only when</strong> you choose <strong>“In-person meeting or lecture”</strong> on the CC start screen. It is not for phone or internet calls.</li>
+      <li>When mic subtitles run <strong>while you are online</strong>, the mic <strong>audio stream</strong> is sent to the third-party provider <strong>Soniox</strong> (translation server) for real-time speech recognition and translation. Mic audio goes from the app directly to the translation server (Soniox) and does not pass through CCPlay servers. CCPlay does <strong>not store</strong> raw mic audio.</li>
+      <li>Finished <strong>caption text</strong> follows the same rules as live CC. If the beta “Save captions” option is on, finished text and (when available) the in-app page address stay <strong>on this device only</strong> for up to 7 days and up to 30 closed sessions. No audio file is saved. This history is not uploaded to our servers.</li>
+      <li>You must obtain consent from people who are present. You are responsible for complying with recording laws and for how you use the feature.</li>
+    </ul>
+
+    <h2>2-2. File subtitles (“Make subtitles”) — translation server (Soniox) and Google Gemini</h2>
+    <ul>
+      <li>When you pick a file in “Make subtitles”, the app extracts <strong>only the audio</strong> on your device and uploads it directly to our private Google Cloud Storage bucket (Seoul region). The video picture and the file name are not uploaded. The third-party provider <strong>Soniox</strong> (translation server) processes speech recognition in real time, and CCPlay servers do not store the audio.</li>
+      <li>When the job ends (completed, failed, or cancelled), the audio is <strong>deleted from storage right away</strong>, and we immediately ask the translation server (Soniox) to delete that job (including its recognition result). Anything that could not be deleted then, and uploads for which no job was started (after 7 hours), are deleted by a cleanup job that runs automatically every 6 hours. The storage bucket also automatically deletes files 1 day after upload.</li>
       <li>The resulting subtitle text (including any translation) is kept on our server for <strong>3 hours</strong> so the same device can fetch it again if the app closes before saving it. Other devices cannot fetch it. After 3 hours it can no longer be fetched, and it is deleted from the server by the cleanup job that runs automatically every 6 hours.</li>
       <li>If you use “Make subtitles in another language”, the existing subtitle text (not audio) is sent to the <strong>Google Gemini API</strong> for translation. The translated text is also kept for 3 hours and then deleted, as above.</li>
       <li>Subtitle files are saved on this device, in app storage and in the “Download/CCPlay” folder. A recovery file (original and translated subtitle text) is also kept in that folder so subtitles can be restored after reinstall. You can delete these files yourself; files in the “Download/CCPlay” folder remain after you uninstall the app. “Restore past subtitles” only reads subtitle and recovery files in the folder you choose, and does not upload them again.</li>
@@ -423,7 +462,7 @@
       <li>When you open the app, Google <strong>Firebase Cloud Messaging (FCM)</strong> issues a push token to this device, and the app sends that token to our server with the anonymous device_id. The server keeps only one token per device and replaces it when the token changes.</li>
       <li>We use this token to notify you when an in-app inquiry gets a reply. Announcement and update notifications are sent to FCM topics the app subscribes to (all users, app language, app version); those subscriptions are managed by FCM, not stored on our server.</li>
       <li>When FCM reports that a token can no longer be used, while sending a notification or during the check that runs every 6 hours, we delete it from our server. A token that still works is not deleted just because time has passed. It is deleted when you make a <a href="#data-deletion-en">data deletion request</a>.</li>
-      <li>You can turn notifications off in Android settings. The “Make subtitles” completion notification is shown by the app on your device, not sent as a server push.</li>
+      <li>You can turn notifications off in your device settings (Android or iOS). The “Make subtitles” completion notification is shown by the app on your device, not sent as a server push.</li>
     </ul>
 
     <h2>2-4. Onboarding progress and install attribution</h2>
@@ -447,10 +486,25 @@
 
     <h2>2-6. Purchase records (order and payment details)</h2>
     <ul>
-      <li>When a Plus subscription or CC pass is first applied on our server, we store the order ID, amount paid and currency, Play country/region code, and product ID returned by Google Play verification, together with the purchase token. Each purchase is recorded once.</li>
+      <li>When a Plus subscription or CC pass is first applied on our server, we store the order ID, amount paid and currency, Play country/region code, and product ID returned by Google Play (Android) verification, together with the purchase token. Each purchase is recorded once.</li>
       <li>We also store a snapshot of that device’s install attribution at that time (whether it came from an ad, <code>utm_source</code> and <code>utm_medium</code>, and whether an ad click ID was present).</li>
-      <li>We use this only to confirm payments and to analyze ad effectiveness and revenue. Payment card details are handled by Google Play and are not stored on our servers. We do not sell this data.</li>
+      <li>We use this only to confirm payments and to analyze ad effectiveness and revenue. Payment card details are handled by Google Play or Apple and are not stored on our servers. We do not sell this data.</li>
       <li>We keep it <strong>while you use the service</strong>, and when you make a <a href="#data-deletion-en">data deletion request</a> we also delete the purchase records linked to that device.</li>
+    </ul>
+
+    <h2>2-7. iOS app (App Store)</h2>
+    <p>This policy also applies to the CCPlay iOS app distributed on the Apple App Store (bundle ID <code>com.ccplay.app</code>). Unless stated below, the iOS app follows the same rules as the Android app described above. On iOS:</p>
+    <ul>
+      <li><strong>Device identifier:</strong> the anonymous device_id is a SHA-256 hash of a random identifier the app creates and keeps in the device Keychain. It is not derived from your Apple Account or from the advertising identifier (IDFA).</li>
+      <li><strong>In-app purchases (Apple):</strong> Plus subscriptions and CC passes are purchased through Apple In-App Purchase. The app sends the App Store–signed transaction information to our server to verify the purchase and apply your time. Payment card details are handled by Apple and are not stored on our servers. Cancellations and refunds are handled by Apple in your App Store subscription settings.</li>
+      <li><strong>Device verification (App Attest):</strong> instead of the Google Play Integrity API, the iOS app uses Apple’s App Attest service to check that requests to our server come from a genuine copy of the app. The app sends the App Attest key ID, attestation, and assertion data with the anonymous device_id to our server.</li>
+      <li><strong>Captions in CCPlay (screen broadcast):</strong> when you start a screen broadcast for captions in the CCPlay in-app browser or for your videos, iOS delivers screen video and audio to the CCPlay broadcast extension. The extension discards video frames immediately and does not store or send them. Only the audio (audio playing in the in-app browser or in your videos, plus microphone audio if you leave the microphone on) is sent directly to the translation server (third-party provider Soniox) for real-time speech recognition and translation, as described in 2-1, and does not pass through CCPlay servers. No audio or video file is saved.</li>
+      <li><strong>Microphone (dictation and mic captions):</strong> the app uses the microphone only after you allow microphone access and start dictation or mic captions. Mic audio is sent directly to the translation server (Soniox), as described in 2-1-1, and CCPlay does not store raw mic audio. When the “speaker separation” option is on, the translation server (Soniox) also labels which speaker said each part (for example, Speaker 1 and Speaker 2). These labels are part of the caption text and follow the same rules as captions.</li>
+      <li><strong>Push notifications (APNs and Firebase Cloud Messaging):</strong> only if you allow notifications, the app registers with Apple Push Notification service (APNs) and Firebase Cloud Messaging (FCM). The FCM push token is stored on our server with the anonymous device_id (one per device) for the purposes in 2-3, and notifications are delivered to your device through APNs.</li>
+      <li><strong>Ads (Google AdMob) and App Tracking Transparency:</strong> free users may see AdMob banners and rewarded ads (the app does not request ads while Plus is active). The app asks for permission through Apple’s App Tracking Transparency (ATT) prompt. The AdMob SDK can use the advertising identifier (IDFA) only if you allow tracking. If you do not allow it, the IDFA is not provided and ads may still be shown without it. You can change this at any time in iOS Settings › Privacy &amp; Security › Tracking.</li>
+      <li><strong>Crash and error reports (Sentry):</strong> the iOS app sends crash, app hang, and error reports, app session counts for stability, and a sample of performance data to Sentry. Sentry’s option to send personal information is turned off, and no screenshots, view hierarchy, or session replays are collected. Before a report is sent, the app removes tokens, the device_id, URL query strings, and caption, transcript, and audio content.</li>
+      <li><strong>Not used on iOS:</strong> Google Play Billing, the Google Play Integrity API, the Google Play install referrer (2-4), Google Analytics for Firebase (4-2), and the Coupang banner are used only by the Android app.</li>
+      <li><strong>Data deletion:</strong> the <a href="#data-deletion-en">data deletion request</a> process below also applies to iOS. Apple’s App Store billing and subscription records are retained by Apple.</li>
     </ul>
 
     <h2>3. Storage and transmission</h2>
@@ -466,12 +520,13 @@
     <h2>4. Service providers (processing on our behalf)</h2>
     <p>CCPlay uses the following provider to process data on its behalf to deliver the service. The provider processes the data only for that purpose.</p>
     <ul>
-      <li><strong>Soniox</strong> (speech recognition and translation): the audio stream while CC is on; the audio of the file you pick in “Make subtitles”. When a “Make subtitles” job ends, we immediately ask Soniox to delete that job (including its recognition result).</li>
+      <li><strong>Soniox</strong> (translation server, speech recognition and translation): processes speech recognition in real time for live captions (CC) and for “Make subtitles”. It receives the audio stream while CC is on, and the audio of the file you pick in “Make subtitles”; CCPlay servers do not store this audio. When a “Make subtitles” job ends, we immediately ask the translation server (Soniox) to delete that job (including its recognition result).</li>
     </ul>
 
     <h2>4-1. Other third-party services</h2>
     <ul>
-      <li><strong>Google Play</strong>: distribution, subscriptions, time passes, integrity checks</li>
+      <li><strong>Google Play</strong> (Android): distribution, subscriptions, time passes, integrity checks</li>
+      <li><strong>Apple App Store</strong> (iOS): distribution, subscription and time-pass payments, App Attest device verification</li>
       <li><strong>Google Cloud</strong>: entitlement API hosting; temporary storage of “Make subtitles” audio (Cloud Storage, Seoul region)</li>
       <li><strong>Google Gemini API</strong>: translating subtitle text when you use “Make subtitles in another language”</li>
       <li><strong>Google Firebase Cloud Messaging (FCM)</strong>: delivering push notifications (processes the push token)</li>
@@ -496,12 +551,12 @@
     <ul>
       <li>Uninstalling the App removes on-device settings and favorites.</li>
       <li>To request deletion of server-side data: see <a href="#data-deletion-en">Data deletion request</a> or email <a href="mailto:mimi910919@gmail.com">mimi910919@gmail.com</a></li>
-      <li>Plus cancellation and refunds are handled via Google Play and Play Store subscription settings.</li>
+      <li>Plus cancellation and refunds are handled in Google Play (Android) or App Store (iOS) subscription settings.</li>
     </ul>
 
     <h2 id="data-deletion-en">Data deletion request (CCPlay / com.ccplay.app)</h2>
     <p>
-      <strong>Developer:</strong> CCPlay (Live Speech Subtitles &amp; Translation)<br>
+      <strong>Operator:</strong> MY Labs (CCPlay — Live Speech Subtitles &amp; Translation)<br>
       <strong>Contact:</strong> <a href="mailto:mimi910919@gmail.com">mimi910919@gmail.com</a>
     </p>
     <p>You may request deletion of data stored on our servers as follows.</p>
@@ -526,10 +581,10 @@
     <h3>Data not deleted or not stored on our servers</h3>
     <ul>
       <li><strong>Anonymous usage statistics (2-5):</strong> stored only as aggregate counts without identifiers, so no record can be linked to or deleted for a specific device.</li>
-      <li><strong>Raw audio, video, or subtitle text (default):</strong> not permanently stored on our servers. CC audio and recognition results go directly to Soniox without passing through CCPlay servers, so they are not on our servers. “Make subtitles” audio and subtitle text are deleted automatically as described in 2-2.</li>
+      <li><strong>Raw audio, video, or subtitle text (default):</strong> not permanently stored on our servers. CC audio and recognition results go directly to the translation server (Soniox) without passing through CCPlay servers, so they are not on our servers. “Make subtitles” audio and subtitle text are deleted automatically as described in 2-2.</li>
       <li><strong>Name, email, phone number:</strong> not collected by the App. Name and email submitted on the blog contact form are deleted with that inquiry if you request deletion.</li>
       <li><strong>On-device settings and favorites:</strong> removed when you uninstall the App; not stored on our servers.</li>
-      <li><strong>Google Play billing and subscription records:</strong> retained by Google; manage cancellation in Play Store.</li>
+      <li><strong>Billing and subscription records:</strong> Google Play and Apple App Store billing and subscription records are retained by each store. Manage cancellation and refunds in Google Play (Android) or App Store (iOS) subscription settings.</li>
       <li><strong>Sentry crash diagnostics:</strong> retention follows Sentry’s policies; we will cooperate with deletion requests where feasible.</li>
       <li><strong>Legal retention:</strong> we may retain the minimum required by applicable law.</li>
     </ul>
@@ -548,6 +603,7 @@
 
     <h2>8. Contact</h2>
     <p>Privacy inquiries: <a href="mailto:mimi910919@gmail.com">mimi910919@gmail.com</a></p>
+    <p>Privacy officer: MY Labs (email mimi910919@gmail.com)</p>
   </section>
 </body>
 </html>
