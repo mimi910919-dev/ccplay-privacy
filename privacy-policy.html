@@ -170,7 +170,7 @@
 
     <h2>2-2. 파일 자막(「자막 만들기」) 처리 — 번역 서버(Soniox)·Google Gemini</h2>
     <ul>
-      <li>「자막 만들기」에서 파일을 고르면, 앱이 기기에서 그 파일의 <strong>오디오만</strong> 뽑아 당사 Google Cloud Storage 비공개 저장소(서울 리전)에 직접 올립니다. 영상 화면과 파일 이름은 올리지 않습니다. 음성 인식은 제3자 제공자 <strong>Soniox</strong>(번역 서버)가 실시간으로 처리하며, CCPlay 서버에는 소리를 저장하지 않습니다.</li>
+      <li>「자막 만들기」에서 파일을 고르면, 앱이 기기에서 그 파일의 <strong>오디오만</strong> 뽑아 당사 Google Cloud Storage 비공개 저장소(서울 리전)에 직접 올립니다. 영상 화면과 파일 이름은 올리지 않습니다. 음성 인식은 제3자 제공자 <strong>Soniox</strong>(번역 서버)가 이 오디오를 받아 처리합니다. 오디오는 CCPlay의 처리 서버를 거치지 않으며, 위 저장소에 잠시만 보관한 뒤 아래와 같이 지웁니다.</li>
       <li>작업이 끝나면(완료·실패·취소) 저장소의 오디오를 <strong>바로 삭제</strong>하고, 번역 서버(Soniox)에도 그 작업(인식 결과 포함)의 삭제를 바로 요청합니다. 이때 지우지 못한 것과 작업이 시작되지 않은 업로드(7시간이 지난 것)는 6시간마다 자동으로 도는 정리 작업이 지웁니다. 저장소는 올라간 지 1일이 지난 파일을 자동으로 삭제합니다.</li>
       <li>만들어진 자막 글(번역 포함)은 앱이 저장하기 전에 꺼져도 같은 기기가 다시 받을 수 있도록 서버에 <strong>3시간</strong> 보관합니다. 다른 기기는 받을 수 없습니다. 3시간이 지나면 더는 받을 수 없고, 6시간마다 자동으로 도는 정리 작업 때 서버에서 삭제됩니다.</li>
       <li>「다른 언어로 자막 만들기」를 쓰면, 이미 만든 자막 글(오디오 아님)을 번역하려고 <strong>Google Gemini API</strong>로 보냅니다. 번역된 자막 글도 위와 같이 3시간 보관한 뒤 삭제됩니다.</li>
@@ -241,7 +241,7 @@
     <h2>4. 처리 위탁</h2>
     <p>CCPlay는 서비스 제공을 위해 아래 업체에 처리를 맡깁니다. 이 업체들은 CCPlay를 위해 맡긴 일만 처리합니다.</p>
     <ul>
-      <li><strong>Soniox</strong>(번역 서버, 음성 인식·번역): 실시간 자막(CC)과 「자막 만들기」의 음성 인식을 실시간으로 처리합니다. CC 사용 시 오디오 스트림, 「자막 만들기」 사용 시 고른 파일의 오디오를 받으며, 이 소리는 CCPlay 서버에 저장하지 않습니다. 「자막 만들기」 작업이 끝나면 번역 서버(Soniox)에 그 작업(인식 결과 포함)의 삭제를 바로 요청합니다.</li>
+      <li><strong>Soniox</strong>(번역 서버, 음성 인식·번역): 실시간 자막(CC)의 음성 인식은 실시간으로 처리하고, 「자막 만들기」는 올린 파일을 받아 처리합니다. CC 오디오는 CCPlay 서버를 거치지 않고 바로 전송되며 당사 서버에 저장하지 않습니다. 「자막 만들기」 오디오는 당사 저장소에 잠시 보관한 뒤 2-2와 같이 지웁니다. 작업이 끝나면 번역 서버(Soniox)에 그 작업(인식 결과 포함)의 삭제를 바로 요청합니다.</li>
     </ul>
 
     <h2>4-1. 그 밖의 외부 서비스</h2>
@@ -449,7 +449,7 @@
 
     <h2>2-2. File subtitles (“Make subtitles”) — translation server (Soniox) and Google Gemini</h2>
     <ul>
-      <li>When you pick a file in “Make subtitles”, the app extracts <strong>only the audio</strong> on your device and uploads it directly to our private Google Cloud Storage bucket (Seoul region). The video picture and the file name are not uploaded. The third-party provider <strong>Soniox</strong> (translation server) processes speech recognition in real time, and CCPlay servers do not store the audio.</li>
+      <li>When you pick a file in “Make subtitles”, the app extracts <strong>only the audio</strong> on your device and uploads it directly to our private Google Cloud Storage bucket (Seoul region). The video picture and the file name are not uploaded. The third-party provider <strong>Soniox</strong> (translation server) receives this audio and processes speech recognition. The audio does not pass through our processing servers; it stays in that bucket only briefly and is then deleted as described below.</li>
       <li>When the job ends (completed, failed, or cancelled), the audio is <strong>deleted from storage right away</strong>, and we immediately ask the translation server (Soniox) to delete that job (including its recognition result). Anything that could not be deleted then, and uploads for which no job was started (after 7 hours), are deleted by a cleanup job that runs automatically every 6 hours. The storage bucket also automatically deletes files 1 day after upload.</li>
       <li>The resulting subtitle text (including any translation) is kept on our server for <strong>3 hours</strong> so the same device can fetch it again if the app closes before saving it. Other devices cannot fetch it. After 3 hours it can no longer be fetched, and it is deleted from the server by the cleanup job that runs automatically every 6 hours.</li>
       <li>If you use “Make subtitles in another language”, the existing subtitle text (not audio) is sent to the <strong>Google Gemini API</strong> for translation. The translated text is also kept for 3 hours and then deleted, as above.</li>
@@ -520,7 +520,7 @@
     <h2>4. Service providers (processing on our behalf)</h2>
     <p>CCPlay uses the following provider to process data on its behalf to deliver the service. The provider processes the data only for that purpose.</p>
     <ul>
-      <li><strong>Soniox</strong> (translation server, speech recognition and translation): processes speech recognition in real time for live captions (CC) and for “Make subtitles”. It receives the audio stream while CC is on, and the audio of the file you pick in “Make subtitles”; CCPlay servers do not store this audio. When a “Make subtitles” job ends, we immediately ask the translation server (Soniox) to delete that job (including its recognition result).</li>
+      <li><strong>Soniox</strong> (translation server, speech recognition and translation): processes live captions (CC) in real time, and processes the uploaded file for “Make subtitles”. CC audio goes directly to Soniox and is not stored on CCPlay servers. Audio for “Make subtitles” is kept briefly in our storage and then deleted as described in 2-2. When a “Make subtitles” job ends, we immediately ask the translation server (Soniox) to delete that job (including its recognition result).</li>
     </ul>
 
     <h2>4-1. Other third-party services</h2>
