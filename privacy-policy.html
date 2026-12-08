@@ -56,7 +56,7 @@
       패키지명: com.ccplay.app<br>
       적용 대상: Android(Google Play), iOS(App Store, 2-7 참고)<br>
       시행일: 2026년 7월 10일<br>
-      최종 개정: 2026년 12월 3일<br>
+      최종 개정: 2026년 12월 6일<br>
       운영자: MY Labs<br>
       문의: <a href="mailto:mimi910919@gmail.com">mimi910919@gmail.com</a>
     </p>
@@ -173,7 +173,7 @@
       <li>「자막 만들기」에서 파일을 고르면, 앱이 기기에서 그 파일의 <strong>오디오만</strong> 뽑아 당사 Google Cloud Storage 비공개 저장소(서울 리전)에 직접 올립니다. 영상 화면과 파일 이름은 올리지 않습니다. 음성 인식은 제3자 제공자 <strong>Soniox</strong>(번역 서버)가 이 오디오를 받아 처리합니다. 오디오는 CCPlay의 처리 서버를 거치지 않으며, 위 저장소에 잠시만 보관한 뒤 아래와 같이 지웁니다.</li>
       <li>작업이 끝나면(완료·실패·취소) 저장소의 오디오를 <strong>바로 삭제</strong>하고, 번역 서버(Soniox)에도 그 작업(인식 결과 포함)의 삭제를 바로 요청합니다. 이때 지우지 못한 것과 작업이 시작되지 않은 업로드(7시간이 지난 것)는 6시간마다 자동으로 도는 정리 작업이 지웁니다. 저장소는 올라간 지 1일이 지난 파일을 자동으로 삭제합니다.</li>
       <li>만들어진 자막 글(번역 포함)은 앱이 저장하기 전에 꺼져도 같은 기기가 다시 받을 수 있도록 서버에 <strong>3시간</strong> 보관합니다. 다른 기기는 받을 수 없습니다. 3시간이 지나면 더는 받을 수 없고, 6시간마다 자동으로 도는 정리 작업 때 서버에서 삭제됩니다.</li>
-      <li>「다른 언어로 자막 만들기」를 쓰면, 이미 만든 자막 글(오디오 아님)을 번역하려고 <strong>Google Gemini API</strong>로 보냅니다. 번역된 자막 글도 위와 같이 3시간 보관한 뒤 삭제됩니다.</li>
+      <li>「자막 만들기」에서 번역 언어를 고르면, 음성 인식으로 만들어진 원문 자막 글(오디오 아님)을 번역하려고 <strong>Google Gemini API</strong>로 보냅니다. 「다른 언어로 자막 만들기」를 쓸 때도 이미 만든 자막 글을 마찬가지로 보냅니다. 번역된 자막 글도 위와 같이 3시간 보관한 뒤 삭제됩니다.</li>
       <li>자막 파일은 이 기기의 앱 저장 공간과 「다운로드/CCPlay」 폴더에 저장됩니다. 앱을 지운 뒤에도 되살릴 수 있도록, 같은 폴더에 복원용 파일(원문·번역 자막 글)도 둡니다. 이 파일들은 직접 지울 수 있으며, 「다운로드/CCPlay」 폴더의 파일은 앱을 지워도 남습니다. 「이전 자막 불러오기」를 쓰면 사용자가 고른 그 폴더 안의 자막·복원용 파일만 읽고, 서버로 다시 보내지 않습니다.</li>
       <li>하루 이용 한도·시간 차감·오류 확인을 위해 작업 기록(익명 device_id, 언어, 오디오 길이, 차감한 시간, 작업 상태·시각)을 서버에 남깁니다. 이 기록의 device_id는 <strong>90일 뒤 익명화</strong>되고, 기록은 <strong>1년 뒤 삭제</strong>됩니다. 이 처리도 6시간마다 자동으로 도는 정리 작업이 합니다.</li>
     </ul>
@@ -249,7 +249,7 @@
       <li><strong>Google Play</strong>(Android): 앱 배포·구독·이용권 결제·무결성 검증</li>
       <li><strong>Apple App Store</strong>(iOS): 앱 배포, 구독·이용권 결제, App Attest 기기 확인</li>
       <li><strong>Google Cloud</strong>: 이용 권한 API 호스팅, 「자막 만들기」 오디오 임시 보관(Cloud Storage, 서울 리전)</li>
-      <li><strong>Google Gemini API</strong>: 「다른 언어로 자막 만들기」 사용 시 자막 글 번역</li>
+      <li><strong>Google Gemini API</strong>: 「자막 만들기」에서 번역 언어를 고른 때와 「다른 언어로 자막 만들기」 사용 시 원문 자막 글 번역</li>
       <li><strong>Google Firebase Cloud Messaging(FCM)</strong>: 푸시 알림 전송(푸시 토큰 처리)</li>
       <li><strong>Sentry</strong>: 크래시·ANR 등 앱 오류 진단(해외 서버로 진단 정보가 전송될 수 있음)</li>
       <li><strong>Google AdMob</strong>: 무료 사용자에게 보상형 광고·배너 표시(Plus는 요청하지 않음). AdMob 미디에이션을 통해 Meta Audience Network 광고가 같은 자리에 나갈 수 있음</li>
@@ -336,7 +336,7 @@
       Package: com.ccplay.app<br>
       Platforms: Android (Google Play), iOS (App Store; see 2-7)<br>
       Effective: July 10, 2026<br>
-      Last updated: December 3, 2026<br>
+      Last updated: December 6, 2026<br>
       Operator: MY Labs<br>
       Contact: <a href="mailto:mimi910919@gmail.com">mimi910919@gmail.com</a>
     </p>
@@ -452,7 +452,7 @@
       <li>When you pick a file in “Make subtitles”, the app extracts <strong>only the audio</strong> on your device and uploads it directly to our private Google Cloud Storage bucket (Seoul region). The video picture and the file name are not uploaded. The third-party provider <strong>Soniox</strong> (translation server) receives this audio and processes speech recognition. The audio does not pass through our processing servers; it stays in that bucket only briefly and is then deleted as described below.</li>
       <li>When the job ends (completed, failed, or cancelled), the audio is <strong>deleted from storage right away</strong>, and we immediately ask the translation server (Soniox) to delete that job (including its recognition result). Anything that could not be deleted then, and uploads for which no job was started (after 7 hours), are deleted by a cleanup job that runs automatically every 6 hours. The storage bucket also automatically deletes files 1 day after upload.</li>
       <li>The resulting subtitle text (including any translation) is kept on our server for <strong>3 hours</strong> so the same device can fetch it again if the app closes before saving it. Other devices cannot fetch it. After 3 hours it can no longer be fetched, and it is deleted from the server by the cleanup job that runs automatically every 6 hours.</li>
-      <li>If you use “Make subtitles in another language”, the existing subtitle text (not audio) is sent to the <strong>Google Gemini API</strong> for translation. The translated text is also kept for 3 hours and then deleted, as above.</li>
+      <li>When you choose a translation language in “Make subtitles”, the original subtitle text produced by speech recognition (not audio) is sent to the <strong>Google Gemini API</strong> for translation. If you use “Make subtitles in another language”, existing subtitle text is sent in the same way. The translated text is also kept for 3 hours and then deleted, as above.</li>
       <li>Subtitle files are saved on this device, in app storage and in the “Download/CCPlay” folder. A recovery file (original and translated subtitle text) is also kept in that folder so subtitles can be restored after reinstall. You can delete these files yourself; files in the “Download/CCPlay” folder remain after you uninstall the app. “Restore past subtitles” only reads subtitle and recovery files in the folder you choose, and does not upload them again.</li>
       <li>For the daily limit, time charging, and error checks, the server keeps a job record (anonymous device_id, languages, audio length, time charged, job status and timestamps). The device_id in these records is <strong>anonymized after 90 days</strong>, and the records are <strong>deleted after 1 year</strong>. This is also done by the cleanup job that runs automatically every 6 hours.</li>
     </ul>
@@ -528,7 +528,7 @@
       <li><strong>Google Play</strong> (Android): distribution, subscriptions, time passes, integrity checks</li>
       <li><strong>Apple App Store</strong> (iOS): distribution, subscription and time-pass payments, App Attest device verification</li>
       <li><strong>Google Cloud</strong>: entitlement API hosting; temporary storage of “Make subtitles” audio (Cloud Storage, Seoul region)</li>
-      <li><strong>Google Gemini API</strong>: translating subtitle text when you use “Make subtitles in another language”</li>
+      <li><strong>Google Gemini API</strong>: translating original subtitle text when you choose a translation language in “Make subtitles”, and when you use “Make subtitles in another language”</li>
       <li><strong>Google Firebase Cloud Messaging (FCM)</strong>: delivering push notifications (processes the push token)</li>
       <li><strong>Sentry</strong>: crash/ANR diagnostics (diagnostic data may be processed on servers outside your country)</li>
       <li><strong>Google AdMob</strong>: rewarded ads and banners for free users (not requested while Plus is active). Via AdMob Mediation, Meta Audience Network creatives may fill the same slots</li>
